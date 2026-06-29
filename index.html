@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Loan Calculator | Financial Planning</title>
+</head>
+<body>
+    <h1>Loan Calculator & Financial Planning</h1>
+    <div class="inputs">
+        <input type="number" placeholder="Enter the loan " id="principalInput">
+        <input type="number" placeholder="Enter the percentage " id="rateInput">
+        <input type="number" placeholder="Enter the duration" id="yearsInput">
+    </div>
+    <button id="calculateBtn">Calcul</button>
+    <button id="resetBtn">Reset</button>
+    <br>
+    <h3>Amortization Schedule :</h3>
+    <div class="table-container" id="table-container">
+        <table id="scheduleTable">
+            <thead>
+                <tr>
+                    <th>Payment</th>
+                    <th>Monthly Payment</th>
+                    <th>Interesr</th>
+                    <th>Principal</th>
+                    <th>Balance</th>
+                </tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+        </table>
+    </div>
+    <h3>Loan Balance Over Time :</h3>
+    <div id="chart-container">
+        <canvas id="canvas" width="900" height="500"></canvas>
+        <div id="tooltip"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
