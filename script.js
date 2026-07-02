@@ -8,6 +8,11 @@ const tableContainer = document.getElementById("table-container");
 const canvas = document.getElementById("canvas");
 const chart = document.getElementById("chart-container");
 const h3 = document.querySelectorAll("h3");
+document.addEventListener("DOMContentLoaded", function(){
+    principalInput.value = "";
+    rateInput.value = "";
+    yearsInput.value = "";
+})
 function calculateLoan(principal, annualRate, years){
     let schedule = [];
     let numberOfPayments = Math.round(years * 12);
@@ -238,6 +243,7 @@ calculateBtn.addEventListener("click", function(){
         buildTable(data, Math.round(years * 12));
         drawChart(data);
         resetBtn.style.display = "inline";
+        loadBtn.style.display = "none";
         tableContainer.style.display = "block";
         chart.style.display = "block";
         for(title of h3){
