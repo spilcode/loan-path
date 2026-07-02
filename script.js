@@ -3,6 +3,7 @@ const rateInput = document.getElementById("rateInput");
 const yearsInput = document.getElementById("yearsInput");
 const calculateBtn = document.getElementById("calculateBtn");
 const resetBtn = document.getElementById("resetBtn");
+const loadBtn = document.getElementById("loadBtn");
 const tableContainer = document.getElementById("table-container");
 const canvas = document.getElementById("canvas");
 const chart = document.getElementById("chart-container");
@@ -233,15 +234,19 @@ calculateBtn.addEventListener("click", function(){
             alert("The interest rate cannot be negative.");
             return;
         }
-        let calcul = calculateLoan(+loan, +rate, +years);
-        buildTable(calcul, Math.round(+years * 12));
-        drawChart(calcul);
+        let data = calculateLoan(+loan, +rate, +years);
+        buildTable(data, Math.round(years * 12));
+        drawChart(data);
         resetBtn.style.display = "inline";
         tableContainer.style.display = "block";
         chart.style.display = "block";
         for(title of h3){
             title.style.display = "block";
-        }
+        };
+        localStorage.setItem("data", JSON.stringify(data));
+        localStorage.setItem("duration", years);
+        localStorage.setItem("loan", loan);
+        localStorage.setItem("rate", rate);
     }
 })
 resetBtn.addEventListener("click", function(){
@@ -254,4 +259,26 @@ resetBtn.addEventListener("click", function(){
     rateInput.value = "";
     yearsInput.value = "";
     resetBtn.style.display = "none";
+    loadBtn.style.display = "inline";
+})
+if(localStorage.length){
+    loadBtn.style.display = "inline";
+}
+else{
+    loadBtn.style.display = "none";
+}
+loadBtn.addEventListener("click", function(){
+    let data = JSON.parse(localStorage.getItem("data"));
+    let duration = localStorage.getItem("duration");
+    let loan = localStorage.getItem("loan");
+    let rate = localStorage.getItem("rate");
+    principalInput.value = loan;
+    rateInput.value = rate;
+    yearsInput.value = duration;
+    buildTable(data, Math.round(+duration * 12));
+    drawChart(data);
+    tableContainer.style.display = "block";
+    chart.style.display = "block";
+    loadBtn.style.display = "none";
+    resetBtn.style.display = "inline";
 })

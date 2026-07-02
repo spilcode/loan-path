@@ -40,6 +40,10 @@ button {
 #calculateBtn {
     background: #3b82f6;
 }
+#loadBtn {
+    background: #0f0;
+    display: none;
+}
 #resetBtn {
     background: red;
     display: none;
